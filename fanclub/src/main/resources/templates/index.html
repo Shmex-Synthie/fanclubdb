@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Fanclub F1</title>
+    <style>
+        body {
+            background-color: #1a1a1a;
+            color: #f2f2f2;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: #b30000;
+            padding: 20px;
+            text-align: center;
+            border-radius: 0 0 15px 15px;
+        }
+        h1 {
+            margin: 0;
+        }
+        main {
+            text-align: center;
+            margin-top: 50px;
+        }
+        a {
+            color: #ff4d4d;
+            text-decoration: none;
+            border: 1px solid #ff4d4d;
+            border-radius: 10px;
+            padding: 10px 20px;
+            transition: 0.3s;
+        }
+        a:hover {
+            background-color: #ff4d4d;
+            color: #1a1a1a;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1>Fanclub F1</h1>
+</header>
+<main>
+    <h2>Bem-vindo!</h2>
+    <p>Escolha uma opção abaixo:</p>
+    <a th:href="@{/pilotos}">Ver pilotos cadastrados</a>
+    <br><br>
+    <a th:href="@{/pilotos/novo}">Cadastrar novo piloto</a>
+</main>
+</body>
+</html>

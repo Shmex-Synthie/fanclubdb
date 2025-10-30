@@ -1,0 +1,94 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="utf-8">
+<title>Ver Piloto</title>
+<style>
+body {
+  background: #0b0b0b;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #eee;
+  padding: 20px;
+}
+.banner {
+  background: #7a0f0f;
+  padding: 18px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+  margin-bottom: 20px;
+}
+a, a:link, a:visited { color: #ffd1d1; text-decoration: none; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: rgba(122,15,15,0.06);
+  border-radius: 8px;
+  overflow: hidden;
+}
+th, td {
+  padding: 12px 8px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  text-align: left;
+}
+th {
+  background: rgba(122,15,15,0.18);
+}
+.card {
+  background: rgba(122,15,15,0.04);
+  padding: 16px;
+  border-radius: 10px;
+}
+.btn {
+  display: inline-block;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #7a0f0f;
+  color: #fff;
+  text-decoration: none;
+  margin-right: 8px;
+}
+.field {
+  margin-bottom: 10px;
+}
+label { display:block; font-size: 0.9rem; margin-bottom:4px; color:#ffdcdc; }
+input[type=text], input[type=number], textarea {
+  width:100%;
+  padding:8px;
+  border-radius:6px;
+  border:1px solid rgba(255,255,255,0.06);
+  background:#0f0f0f;
+  color:#fff;
+}
+.small { font-size:0.9rem; color:#ddd; }
+img.thumb { max-width:160px; border-radius:8px; border:1px solid rgba(255,255,255,0.03); }
+.msg { padding:10px; margin-bottom:12px; border-radius:8px; background:#222; color:#cfc; }
+.err { padding:10px; margin-bottom:12px; border-radius:8px; background:#331111; color:#fdd; }
+</style>
+
+</head>
+<body>
+<div class="banner"><h1>Detalhes do Piloto</h1></div>
+<div class="card">
+  <div style="display:flex;gap:20px;align-items:flex-start;">
+    <div style="flex:1">
+      <h2 th:text="${piloto.nomeCompleto}">Nome</h2>
+      <p class="small"><strong>Idade:</strong> <span th:text="${piloto.idade}">--</span></p>
+      <p class="small"><strong>Nacionalidade:</strong> <span th:text="${piloto.nacionalidade}">--</span></p>
+      <p class="small"><strong>Equipes:</strong> <span th:text="${piloto.equipes}">--</span></p>
+      <p class="small"><strong>Ano entrada:</strong> <span th:text="${piloto.anoEntrada}">--</span></p>
+      <p class="small"><strong>Ano saída:</strong> <span th:text="${piloto.anoSaida}">--</span></p>
+      <p class="small"><strong>Pontos:</strong> <span th:text="${piloto.pontos}">--</span></p>
+      <p class="small"><strong>Títulos:</strong> <span th:text="${piloto.titulos}">--</span></p>
+      <div style="margin-top:12px;">
+        <a class="btn" th:href="@{/pilotos/{id}/editar(id=${piloto.id})}">Editar</a>
+        <a class="btn" href="/pilotos">Voltar</a>
+      </div>
+    </div>
+    <div style="width:200px;">
+      <img th:if="${piloto.imagemUrl}" th:src="${piloto.imagemUrl}" alt="imagem" class="thumb"/>
+      <div th:if="${piloto.imagemUrl == null or piloto.imagemUrl == ''}" class="small">Sem imagem</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

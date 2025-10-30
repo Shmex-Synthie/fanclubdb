@@ -1,0 +1,103 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="utf-8">
+<title>Pilotos - Lista</title>
+<style>
+body {
+  background: #0b0b0b;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #eee;
+  padding: 20px;
+}
+.banner {
+  background: #7a0f0f;
+  padding: 18px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+  margin-bottom: 20px;
+}
+a, a:link, a:visited { color: #ffd1d1; text-decoration: none; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: rgba(122,15,15,0.06);
+  border-radius: 8px;
+  overflow: hidden;
+}
+th, td {
+  padding: 12px 8px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  text-align: left;
+}
+th {
+  background: rgba(122,15,15,0.18);
+}
+.card {
+  background: rgba(122,15,15,0.04);
+  padding: 16px;
+  border-radius: 10px;
+}
+.btn {
+  display: inline-block;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #7a0f0f;
+  color: #fff;
+  text-decoration: none;
+  margin-right: 8px;
+}
+.field {
+  margin-bottom: 10px;
+}
+label { display:block; font-size: 0.9rem; margin-bottom:4px; color:#ffdcdc; }
+input[type=text], input[type=number], textarea {
+  width:100%;
+  padding:8px;
+  border-radius:6px;
+  border:1px solid rgba(255,255,255,0.06);
+  background:#0f0f0f;
+  color:#fff;
+}
+.small { font-size:0.9rem; color:#ddd; }
+img.thumb { max-width:160px; border-radius:8px; border:1px solid rgba(255,255,255,0.03); }
+.msg { padding:10px; margin-bottom:12px; border-radius:8px; background:#222; color:#cfc; }
+.err { padding:10px; margin-bottom:12px; border-radius:8px; background:#331111; color:#fdd; }
+</style>
+
+</head>
+<body>
+<div class="banner">
+  <h1>Fanclub de Pilotos</h1>
+</div>
+<div class="card">
+  <a class="btn" href="/pilotos/novo">Novo Piloto</a>
+  <div style="margin-top:12px;">
+    <div th:if="${msg}" class="msg" th:text="${msg}"></div>
+    <div th:if="${err}" class="err" th:text="${err}"></div>
+    <table>
+      <thead><tr><th>Nome</th><th>Idade</th><th>Nacionalidade</th><th>Equipes</th><th>Ano Entrada</th><th>Ano Saída</th><th>Pontos</th><th>Títulos</th><th>Ações</th></tr></thead>
+      <tbody>
+        <tr th:each="p : ${pilotos}">
+          <td th:text="${p.nomeCompleto}">Nome</td>
+          <td th:text="${p.idade}">Idade</td>
+          <td th:text="${p.nacionalidade}">Nac</td>
+          <td th:text="${p.equipes}">Equipes</td>
+          <td th:text="${p.anoEntrada}">Entrada</td>
+          <td th:text="${p.anoSaida}">Saida</td>
+          <td th:text="${p.pontos}">Pontos</td>
+          <td th:text="${p.titulos}">Titulos</td>
+          <td>
+            <a th:href="@{/pilotos/{id}/ver(id=${p.id})}" class="btn">Ver</a>
+            <a th:href="@{/pilotos/{id}/editar(id=${p.id})}" class="btn">Editar</a>
+            <form th:action="@{/pilotos/{id}/deletar(id=${p.id})}" method="post" style="display:inline;">
+              <button class="btn" type="submit" style="background:#990000;border:none;cursor:pointer;">Deletar</button>
+            </form>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</body>
+</html>
